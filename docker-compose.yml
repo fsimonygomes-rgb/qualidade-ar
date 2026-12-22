@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: ar, POSTGRES_PASSWORD: ar, POSTGRES_DB: ar}
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ar -d ar"]
+      interval: 5s
+      retries: 20
+  prefect:
+    image: prefecthq/prefect:3.7.6-python3.11
+    command: prefect server start --host 0.0.0.0
+    environment:
+      PREFECT_UI_API_URL: http://localhost:4200/api
+    ports: ["4200:4200"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:4200/api/health')"]
+      interval: 5s
+      retries: 30
+  pipeline:
+    build: .
+    environment:
+      PREFECT_API_URL: http://prefect:4200/api
+      DATABASE_URL: postgresql://ar:ar@postgres:5432/ar
+      SIMULAR_FALHA: ${SIMULAR_FALHA:-0}
+    depends_on:
+      postgres: {condition: service_healthy}
+      prefect: {condition: service_healthy}
+    restart: on-failure
+volumes:
+  dados:
