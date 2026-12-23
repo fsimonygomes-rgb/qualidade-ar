@@ -39,3 +39,4 @@ A senha do banco no compose serve apenas para execução local.
 
 ## Vídeo
 Link: https://www.youtube.com/watch?v=LvC_tY4Amv0
+Acesso: vídeo não listado no YouTube; basta abrir o link.
