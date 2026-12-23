@@ -38,4 +38,4 @@ docker compose exec postgres psql -U ar -d ar -c "SELECT * FROM gold_diario ORDE
 A senha do banco no compose serve apenas para execução local.
 
 ## Vídeo
-Link: _adicionar_
+Link: https://www.youtube.com/watch?v=LvC_tY4Amv0
